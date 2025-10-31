@@ -1,0 +1,39 @@
+:root {
+    --tamanhoPersonagem: calc(1832px/ 5);
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.fundo{
+    width: 100vw;
+    height: 48vw;
+    position: relative;
+}
+   
+.personagem {
+    position: absolute;
+    top: 400px;
+    width: var(--tamanhoPersonagem);
+    height: 394px;
+    background-image: url(../img/Mario.png);
+    animation: andar 1s steps(5) infinite, mover 4.0s linear infinite;
+}
+@keyframes andar{
+    from{
+        background-position-x:0px;
+    }
+    to{
+        background-position: -1832px;
+    }
+}
+
+@keyframes mover{
+from{
+    transform: translateX(0px);
+}
+to{
+    transform: translateX(calc(80vw - var(--tamanhoPersonagem)));
+}
+}
